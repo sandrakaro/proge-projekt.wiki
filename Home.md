@@ -13,29 +13,35 @@ Funktsioonid `leia_hinnad` veebist hindade leidmise puhul tuleb ära muuta Chrom
 
 ## Kuidas muuta e-poodi, kust hindu kraabitakse?
 
-_NB! Tehke seda omal vastutusel ning kontrollige enne veebilehe robots.txt sisu._  
+_NB! Tehke seda omal vastutusel ning kontrollige enne veebilehe robots.txt sisu. Näidetes toodud Selver ei luba hindu kraapida._  
 Esiteks tuleb jookide-lingid.txt failis asendada jookide Prisma lingid mõne muu e-poe linkidega. Seejärel avage veebilehe lähtekood ja otsige muutuja, millega hind laetakse.  
 
----Hinna laadimine Prisma näitel.  
+**---Hinna laadimine Prisma näitel.**  
 `<span aria-hidden="false" data-test-id="display-price">6,89 €</span>`  
 
----Hinna laadimine Selveri näitel.  
+**---Hinna laadimine Selveri näitel.**  
 `<div data-v-6f524057="" class="ProductPrice">  
         7,15 €  
        <span data-v-6f524057="" class="ProductPrice__unit-price">14,30 €/l</span></div>`  
 
-Hindade laadimine nende kahe näitel on üsna erinev. Ära tuleb muuta kaks rida: elemendi nimi, mille laadimist oodatakse, ning see, mida parser hakkab koodist otsima. Nagu näha, võib kood palju muutuda.  
+Hindade laadimine nende kahe näitel on veidi erinev. Ära tuleb muuta kaks rida: element, mille laadimist oodatakse, ning see, mida parser hakkab koodist otsima. Nagu näha, võib kood palju muutuda.  
 
-**Prismast hinna kraapimine:**  
+**---Prismast hinna kraapimine-**  
 
 `WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.CSS_SELECTOR, "span[data-test-id='display-price']")))`  
 `…`  
 `hinna_element = supp.find('span', attrs={'data-test-id': 'display-price'})`
 
-**Selverist hinna kraapimine:**  
+**---Selverist hinna kraapimine.**  
 
 `WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.CLASS_NAME, 'ProductPrice')))`  
 `…`  
 `hinna_element = supp.find('div', class_='ProductPrice')`
 
+Mitmelt lehelt kraapimiseks peate seega koostama mitu sellist plokki.
+
 ## Kuidas muuta jooke ja pealekaid, mille hindu kraabitakse?
+
+Esiteks pead muutma jookide-lingid.txt faili. Eemalda programmiga kaasa tulnud jookide nimed ja lingid ning asenda endale meeldivatega. Jälgi, et nimi oleks esimene ning nime ja lingi vahel oleks semikoolon ilma ümbritsetvate tühikuteta. Nimi ise võib sisaldada tühikuid. Kui sa ei muutnud eelmise ploki põhjal e-poodi, kust hindu kraabitakse, siis jälgi ka, et kõik lingid pärineksid Prisma e-poest. Võid muuta, lisada ja kustutada ka kategoorite alampealkirju, kuid need peavad olema kujul ---kategooria ehk kolme kriipsu ei tohi eemaldada. Lisaks ei tohi eemaldada kategooriat ---pealekad ning see peab olema viimane, st pärast seda enam alampealkirju tulla ei tohi.  
+
+Teiseks mine faili peafail.py ning lisa alko ja sellega kokkusobivad pealekad sõnastikku `sobivused`. Jälgi, et alko ja selle pealekad on vormistatud täpselt samal kujul, nagu linkide failis, sh tühikud, kriipsud ja suured _vs_. väikesed tähed
