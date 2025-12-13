@@ -13,8 +13,8 @@ Funktsioonid `leia_hinnad` veebist hindade leidmise puhul tuleb ära muuta Chrom
 
 ## Kuidas muuta e-poodi, kust hindu kraabitakse?
 
-_NB! Tehke seda omal vastutusel ning kontrollige enne veebilehe robots.txt sisu. Näidetes toodud Selver ei luba hindu kraapida._  
-Esiteks tuleb jookide-lingid.txt failis asendada jookide Prisma lingid mõne muu e-poe linkidega. Seejärel ava veebilehe lähtekood ja otsi muutujat, millega hind laetakse.  
+_NB! Tehke seda omal vastutusel ning kontrollige enne veebilehe `robots.txt` sisu. Näidetes toodud Selver ei luba hindu kraapida._  
+Esiteks tuleb `jookide-lingid.txt` failis asendada jookide Prisma lingid mõne muu e-poe linkidega. Seejärel ava veebilehe lähtekood ja otsi muutujat, millega hind laetakse.  
 
 **---Hinna laadimine Prisma näitel.**  
 `<span aria-hidden="false" data-test-id="display-price">6,89 €</span>`  
@@ -42,6 +42,6 @@ Mitmelt lehelt kraapimiseks peab seega koostama mitu sellist plokki.
 
 ## Kuidas muuta jooke ja pealekaid, mille hindu kraabitakse?
 
-Esiteks pead muutma jookide-lingid.txt faili. Eemalda programmiga kaasa tulnud jookide nimed ja lingid ning asenda endale meeldivatega. Jälgi, et joogi nimi oleks esimene ning nime ja lingi vahel oleks semikoolon ilma ümbritsetvate tühikuteta. Joogi nimi ise võib sisaldada tühikuid. Kui sa ei muutnud eelmise ploki põhjal e-poodi, kust hindu kraabitakse, siis jälgi ka, et kõik lingid pärineksid Prisma e-poest. Võid muuta, lisada ja kustutada ka kategoorite alampealkirju, kuid need peavad olema kujul ---kategooria ehk kolme kriipsu ei tohi eemaldada. Lisaks ei tohi eemaldada kategooriat ---pealekad ning see peab olema viimane, st pärast seda enam alampealkirju tulla ei tohi.  
+Esiteks pead muutma `jookide-lingid.txt` faili. Eemalda programmiga kaasa tulnud jookide nimed ja lingid ning asenda endale meeldivatega. Jälgi, et joogi nimi oleks esimene ning nime ja lingi vahel oleks semikoolon ilma ümbritsetvate tühikuteta. Joogi nimi ise võib sisaldada tühikuid. Kui sa ei muutnud eelmise ploki põhjal e-poodi, kust hindu kraabitakse, siis jälgi ka, et kõik lingid pärineksid Prisma e-poest. Võid muuta, lisada ja kustutada ka kategoorite alampealkirju, kuid need peavad olema kujul `---kategooria` ehk kolme kriipsu ei tohi eemaldada. Lisaks ei tohi eemaldada kategooriat `---pealekad` ning see peab olema viimane, st pärast seda enam alampealkirju tulla ei tohi.  
 
-Teiseks mine faili peafail.py ning lisa alko ja sellega kokkusobivad pealekad sõnastikku `sobivused`. Jälgi, et alko ja selle pealekad on vormistatud täpselt samal kujul, nagu linkide failis, sh tühikud, kriipsud ja suured _vs_. väikesed tähed
+Teiseks mine faili `peafail.py` ning lisa alko ja sellega kokkusobivad pealekad sõnastikku `sobivused`. Jälgi, et alko ja selle pealekad on vormistatud täpselt samal kujul, nagu linkide failis, sh tühikud, kriipsud ja suured _vs_. väikesed tähed
