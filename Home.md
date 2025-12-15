@@ -44,4 +44,6 @@ Mitmelt lehelt kraapimiseks peab seega koostama mitu sellist plokki.
 
 Esiteks pead muutma `jookide-lingid.txt` faili. Eemalda soovimatud programmiga kaasa tulnud jookide nimed ja lingid ning lisa endale meeldivad. Jälgi, et joogi nimi oleks esimene ning nime ja lingi vahel oleks semikoolon ilma ümbritsevate tühikuteta. Joogi nimi ise võib sisaldada tühikuid. Kui sa ei muutnud eelmise ploki põhjal e-poodi, kust hindu kraabitakse, siis jälgi ka, et kõik lingid pärineksid Prisma e-poest. Võid muuta, lisada ja kustutada ka kategoorite alampealkirju, kuid need peavad olema kujul `---kategooria` ehk kolme kriipsu ei tohi eemaldada. Lisaks ei tohi eemaldada kategooriat `---pealekad` ning see peab olema viimane, st pärast seda enam alampealkirju tulla ei tohi.  
 
-Teiseks mine faili `peafail.py` ning lisa alko ja sellega kokkusobivad pealekad sõnastikku `sobivused`. Jälgi, et alko ja selle pealekad on vormistatud täpselt samal kujul, nagu linkide failis, sh tühikud, kriipsud ja suured _vs_. väikesed tähed
+Teiseks mine faili `peafail.py` ning lisa alko ja sellega kokkusobivad pealekad sõnastikku `sobivused`. Jälgi, et alko ja selle pealekad on vormistatud täpselt samal kujul, nagu linkide failis, sh tühikud, kriipsud ja suured _vs_. väikesed tähed.
+
+Kolmandaks salvesta enda lisatud jookide pildid kujul `joogi-nimi.png`. Joogi nimi peab olema sama, mis linkide failis, aga ilma täpitähtedeta ning tühikute asemel kriipsud. Piltide lisamine pole hädavajalik, aga kui neid mitte lisada, ilmub iga sellise pildi asemel kiri, et pilti ei leitud.
